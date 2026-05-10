@@ -1,21 +1,17 @@
-from features import X_train, X_test, y_train, y_test
 from xgboost import XGBClassifier
-from sklearn.metrics import accuracy_score, classification_report
 
-# Initialize model
-model = XGBClassifier(n_estimators=100, max_depth=3, random_state=42)
+# Function to create model
+def create_model(config):
+	model_config = config["model"] 
 
-# Train model
-model.fit(X_train, y_train)
+	model = XGBClassifier(
+        n_estimators=model_config["n_estimators"],
+        max_depth=model_config["max_depth"],
+        learning_rate=model_config["learning_rate"],
+        subsample=model_config["subsample"],
+        colsample_bytree=model_config["colsample_bytree"],
+        random_state=config["data"]["random_state"],
+        eval_metric="logloss"
+    )
 
-# Get prediction with probabilities 
-preds_prob = model.predict_proba(X_test)[:, 1]
-
-# Also we need initialize threshold
-threshold = 0.65
-preds = (preds_prob >= threshold).astype(int)
-accuracy_score_ = accuracy_score(y_test, preds)
-classification_report_ = classification_report(y_test, preds)
-
-print(f"Accuracy score: \n{accuracy_score_}")
-print(f"Classification report: \n{classification_report_}")
+	return model
