@@ -1,1 +1,6 @@
 algo-trade
+mlruns/
+mlflow.db
+
+.DS_Store
+.env/
