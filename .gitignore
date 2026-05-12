@@ -4,3 +4,7 @@ mlflow.db
 
 .DS_Store
 .env/
+
+reports/
+logs/
+__pycache__
